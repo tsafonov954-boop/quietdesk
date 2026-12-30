@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quietdesk automation</title>
+<meta name="claude:search" content="A one-page portfolio website for a small-business automation studio. Visitors read about three services (an AI FAQ chatbot for a website, automatic Google review requests, and Google Sheets or app automation), try a working chatbot demo for a made-up dental clinic right on the page, see how a free demo works, and find a contact section. Black and white with a mint green field, bold grotesque type, like a modern freelancer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#0b0b0c,#f4f4f2);--soft:light-dark(#55585c,#a7abaf);--line:light-dark(#e4e6e8,#26282b);--mint:#b8f5d0;--card:light-dark(#f5f6f6,#151618);--mi:light-dark(#0b0b0c,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.6vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
+h3{font-size:21px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px)}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.dot{width:26px;height:26px;border-radius:8px;background:var(--mint);display:grid;place-items:center;color:#0b0b0c;font-size:14px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{background:var(--card)}
+@media(max-width:640px){.links a:not(.cta-s){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid #1fb866;outline-offset:2px}
+.cta-s{background:var(--ink);color:var(--bg)!important}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
+.hl{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.hl p{font-size:19px;color:var(--soft);max-width:34em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.offer{display:inline-flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px 16px;font-weight:500;font-size:15.5px;max-width:30em}
+.offer b{color:var(--mi)}
+.hr{background:var(--mint);display:grid;place-items:center;padding:clamp(28px,5vw,64px) 16px;position:relative;overflow:hidden}
+.site{width:min(100%,460px);background:#fff;color:#0b0b0c;border-radius:18px;box-shadow:0 28px 60px -20px rgba(0,60,30,.45),0 2px 0 rgba(0,0,0,.06);overflow:hidden;position:relative}
+.bar{display:flex;gap:6px;align-items:center;padding:11px 14px;background:#eef1f0;border-bottom:1px solid #dde3e0}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfd6d2}
+.bar span{margin-left:10px;font-size:12.5px;color:#6b726e;background:#fff;border-radius:6px;padding:3px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg{padding:18px 18px 0;height:150px;background:linear-gradient(#fafbfa,#f1f4f2)}
+.pg .t{height:16px;width:55%;background:#d9dfdc;border-radius:5px;margin-bottom:10px}
+.pg .s{height:9px;width:80%;background:#e6eae8;border-radius:4px;margin-bottom:7px}
+.pg .s:nth-child(3){width:68%}
+.chat{margin:-62px 14px 14px auto;width:min(88%,330px);background:#fff;border-radius:16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.28);border:1px solid #e3e8e5;position:relative;overflow:hidden}
+.ch{background:#0b0b0c;color:#fff;padding:11px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.ch em{font-style:normal;font-weight:400;color:#b8f5d0;font-size:12.5px;margin-left:auto}
+.msgs{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.m{padding:9px 12px;border-radius:14px;max-width:86%}
+.m.u{align-self:flex-end;background:#0b0b0c;color:#fff;border-bottom-right-radius:4px}
+.m.b{background:#eaf9f0;border-bottom-left-radius:4px}
+.inp{display:flex;gap:8px;padding:0 12px 12px}
+.inp div{flex:1;border:1px solid #dfe5e2;border-radius:10px;padding:8px 10px;font-size:13px;color:#8a918d}
+.inp b{width:34px;border-radius:10px;background:#b8f5d0;display:grid;place-items:center;font-size:14px}
+.tag{position:absolute;left:16px;bottom:12px;font-size:13px;color:#14432a}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hr{padding-bottom:48px}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.svc{background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--mint);display:grid;place-items:center}
+.svc p{color:var(--soft)}
+.svc ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.head p{color:var(--soft);max-width:30em}
+.demo{background:#0b0b0c;color:#f4f4f2}
+.demo .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.demo .in{grid-template-columns:minmax(0,1fr)}}
+.demo p{color:#b9bcc0;font-size:17.5px}
+.demo .btn{border-color:#b8f5d0;background:#b8f5d0;color:#0b0b0c}
+.facts{display:grid;gap:12px;margin:24px 0}
+.facts div{display:flex;gap:12px;align-items:flex-start}
+.facts svg{flex:none;margin-top:3px}
+.note{font-size:14px;color:#8d9196!important}
+.bot{background:#fff;color:#0b0b0c;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:min(560px,80vh);box-shadow:0 24px 50px -20px rgba(184,245,208,.35)}
+.bot .ch{padding:14px 16px}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
+#log .m{max-width:86%;overflow-wrap:anywhere}
+.lead{background:#f3f6f4;border:1px solid #dfe5e2;border-radius:14px;padding:12px;display:grid;gap:8px}
+.lead input,.send input{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #d8dfdb;border-radius:10px;min-height:44px;background:#fff;color:#0b0b0c}
+.lead small{color:#6b726e;font-size:13px}
+.bot button{font:600 15px Inter,sans-serif;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:#0b0b0c;color:#fff;cursor:pointer}
+.bot button:focus-visible,.bot input:focus-visible{outline:3px solid #1fb866;outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid #e6ebe8}
+.chips button{flex:none;background:#eaf9f0;color:#0b0b0c;border:1px solid #b8e8cb;border-radius:99px;font-size:14px;min-height:40px}
+.send{display:flex;gap:8px;padding:0 12px 12px}
+.send input{flex:1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{padding:26px 26px 26px 0;display:flex;flex-direction:column;gap:10px}
+.st+.st{padding-left:26px;border-left:1px solid var(--line)}
+@media(max-width:820px){.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:44px;line-height:1;color:var(--mi)}
+.st p{color:var(--soft)}
+.free{background:var(--mint);color:#0b0b0c}
+.free .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.free .in{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(64px,11vw,128px);line-height:.9;letter-spacing:-.03em}
+.free p{font-size:18px;max-width:30em}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+.box{border:2px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:10px}
+.box p{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span class="dot">✦</span>Quietdesk</a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#demo">Demo</a>
+    <a href="#how">How it works</a>
+    <a class="cta-s" href="#contact">Get a free demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hl">
+    <h1>Automation for Toronto small businesses</h1>
+    <p>I'm Tymofii, and Quietdesk is my small automation studio. I set up the small tools that save you hours every week: a website chatbot that answers customer questions, automatic Google review requests, and spreadsheets that update themselves.</p>
+    <div class="row">
+      <a class="btn p" href="#contact">Get a free demo</a>
+      <a class="btn" href="#demo">See the chatbot demo</a>
+    </div>
+    <div class="offer"><span>My first 3 businesses get the setup <b>free</b>, in exchange for an honest review.</span></div>
+  </div>
+  <div class="hr">
+    <div class="site" aria-label="Example of a clinic website with a chatbot open">
+      <div class="bar"><i></i><i></i><i></i><span>fernhollowdental.example</span></div>
+      <div class="pg"><div class="t"></div><div class="s"></div><div class="s"></div></div>
+      <div class="chat">
+        <div class="ch">Ask Fernhollow Dental <em>● online</em></div>
+        <div class="msgs">
+          <div class="m u">Are you open Saturday?</div>
+          <div class="m b">Yes, Saturdays 9 to 2. Want the booking link?</div>
+          <div class="m u">Do you take new patients?</div>
+          <div class="m b">We do! New patient exams are 60 minutes.</div>
+        </div>
+        <div class="inp"><div>Type a question…</div><b>↑</b></div>
+      </div>
+    </div>
+    <span class="tag">Demo with a made-up clinic</span>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="in">
+    <div class="head">
+      <h2>What I can set up for you</h2>
+      <p>One-time setup. You keep everything, and nothing needs your passwords.</p>
+    </div>
+    <div class="grid3" id="svc"></div>
+  </div>
+</section>
+
+<section class="band demo" id="demo">
+  <div class="in">
+    <div>
+      <h2>Try the chatbot yourself</h2>
+      <p style="margin-top:14px">This is a working demo for a dental clinic. Ask it anything, the way a patient would.</p>
+      <div class="facts">
+        <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#b8f5d0"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#0b0b0c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p>Answers questions about hours, services, prices and booking, using only the business's own information.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#b8f5d0"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#0b0b0c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p>Works day and night, on phones and computers.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#b8f5d0"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#0b0b0c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><p>When it doesn't know something, it points the customer to you instead of guessing.</p></div>
+      </div>
+      <p class="note">Fernhollow Dental is a made-up clinic built only for this demo.</p>
+    </div>
+    <div class="bot" aria-label="Chatbot demo">
+      <div class="ch">Ask Fernhollow Dental <em>● demo</em></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send">
+        <input id="q" autocomplete="off" placeholder="Type a question…" aria-label="Your question">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>How it works</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band free">
+  <div class="in">
+    <div class="big">First 3 free</div>
+    <div>
+      <p>Quietdesk is new in the GTA. The first three businesses get the full setup at no cost. All I ask in return is an honest written review I can share.</p>
+      <div class="row" style="margin-top:20px"><a class="btn p" href="#contact" style="border-color:#0b0b0c;background:#0b0b0c;color:#fff">Claim a free spot</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <div>
+      <h2>Let's talk</h2>
+      <p style="color:var(--soft);margin-top:16px;max-width:30em">Tell me your business name and website. I'll send you a free demo built from your public info, usually with a short note on what it could save you.</p>
+    </div>
+    <div class="box">
+      <h3>Contact</h3>
+      <a class="btn p" href="https://www.instagram.com/tsafon12/" target="_blank" rel="noopener">Message me on Instagram</a>
+      <p>Instagram: @tsafon12</p>
+      <p>Email: <a href="mailto:tsafon12@gmail.com">tsafon12@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer><span>Quietdesk · founded by Tymofii</span><span>Serving Toronto and the GTA</span></footer>
+
+<script>
+{
+const FAQ=[
+{id:"hours",kw:["hour","hours","open","opening","close","closing","closed","time","today","tomorrow","weekend","saturday","sunday","monday","friday","evening","schedule","when"],a:"We're open Mon–Thu 8 am–7 pm, Fri 8 am–4 pm and Sat 9 am–2 pm. We're closed on Sundays and statutory holidays."},
+{id:"location",kw:["where","address","location","located","find","directions","parking","park","subway","ttc","station","bus","car"],a:"We're at 100 Sample Lane in Etobicoke, a 5-minute walk from the subway, with free parking behind the building. (Demo: the address is made up.)"},
+{id:"contact",kw:["phone","call","number","contact","email","reach","talk","speak"],a:"You can call us at 416-555-0142 during opening hours, or leave your name and phone here and our front desk will call you back."},
+{id:"new_patient",kw:["new patient","new patients","first visit","first time","register","accepting","new","join","sign up","exam","checkup","check-up","check up","x-ray","xray","x-rays"],a:"Yes, we're accepting new patients. A first visit is a full exam with X-rays for $149 and takes about an hour. Please bring your insurance card."},
+{id:"cleaning",kw:["cleaning","clean","hygiene","hygienist","scaling","polish","tartar","plaque"],a:"A regular cleaning with our hygienist is $129 for adults and $89 for kids under 12. Most people come every 6 months."},
+{id:"filling",kw:["filling","fillings","cavity","cavities","hole","decay"],a:"White (tooth-coloured) fillings start at $180 per tooth. We'll tell you the exact price before we start."},
+{id:"whitening",kw:["whitening","whiten","white teeth","bleach","bleaching","yellow","stains","stain"],a:"In-office whitening is $399 and takes about 90 minutes. Take-home trays are $249."},
+{id:"root_canal",kw:["root canal","root","canal","nerve","endo"],a:"A root canal starts at $750 for a front tooth and $1,100 for a back tooth. The dentist confirms after an exam."},
+{id:"crown",kw:["crown","crowns","cap","implant","implants","bridge","veneer","veneers","missing tooth"],a:"Crowns start at $1,150. For implants and veneers we start with a free consultation."},
+{id:"aligners",kw:["aligner","aligners","braces","straighten","straight","crooked","orthodontic","orthodontist","clear"],a:"We offer clear aligners. The first consultation is free, and treatment usually costs $4,500–$6,500."},
+{id:"extraction",kw:["extraction","extract","pull","pulled","remove tooth","wisdom","wisdom tooth","wisdom teeth"],a:"A simple extraction is from $220. Wisdom teeth start at $350 per tooth."},
+{id:"emergency",kw:["emergency","urgent","pain","hurts","hurt","toothache","broken","broke","chipped","swelling","swollen","bleeding","knocked","asap","right now"],a:"We keep same-day emergency slots on weekdays; an emergency exam is $120. Call 416-555-0142 or leave your phone here. With severe swelling, fever, or trouble breathing or swallowing, go to the nearest emergency room or call 911."},
+{id:"kids",kw:["kid","kids","child","children","son","daughter","baby","toddler","family","pediatric"],a:"We see kids from age 2. A kids' cleaning is $89 for children under 12, and parents can stay in the room."},
+{id:"insurance",kw:["insurance","insured","coverage","cover","covered","benefits","plan","direct bill","direct billing","sun life","manulife","claim"],a:"We direct-bill most private insurance plans, so you usually pay only your share. Bring your card and we'll check your coverage first."},
+{id:"payment",kw:["pay","payment","cash","card","credit","debit","visa","mastercard","installment","installments","financing","monthly"],a:"We take debit, Visa and Mastercard. Treatment over $1,000 can be split into monthly instalments."},
+{id:"price_list",kw:["price","prices","cost","costs","how much","fee","fees","expensive","cheap","price list","rates"],a:"Main prices: first exam with X-rays $149, cleaning $129 ($89 for kids), fillings from $180, whitening $399, root canal from $750, crowns from $1,150, emergency exam $120."},
+{id:"anxiety",kw:["nervous","scared","afraid","anxiety","anxious","fear","sedation","laughing gas","nitrous","numb","painless"],a:"Lots of people feel nervous, and that's okay. We go slowly, explain each step, and offer laughing gas for $75 per visit."},
+{id:"languages",kw:["language","languages","speak","english","ukrainian","spanish","russian","translate"],a:"Our team speaks English, Ukrainian and Spanish."},
+{id:"cancel",kw:["cancel","cancellation","reschedule","change appointment","move appointment","late","miss","missed","no show"],a:"Please let us know at least 24 hours ahead to cancel or move a visit. A missed appointment without notice is $50."},
+{id:"booking",lead:1,kw:["book","booking","appointment","appointments","schedule a visit","make an appointment","reserve","slot","available","availability","callback","call back","call me"],a:"I can take your name and phone number, and our front desk will call you back to find a time."}];
+const TALK=[
+{id:"hello",kw:["hi","hello","hey","good morning","good afternoon","good evening"],a:"Hi! Ask me about prices, hours, insurance or our services."},
+{id:"thanks",kw:["thanks","thank you","thx","great","perfect","awesome"],a:"You're welcome! Anything else I can help with?"},
+{id:"human",lead:1,kw:["human","person","real person","staff","receptionist","agent","operator"],a:"Sure. Leave your name and phone number and someone from our front desk will call you back."}];
+const FALLBACK="I'm not sure about that one, and I don't want to guess. Leave your name and phone and our team will call you back.";
+const WEAK=new Set(["when","time","new","clear","plan","cover","card","speak","find","car","cap","root","hole","late","available","today","tomorrow","pull","clean","great"]);
+const norm=s=>" "+String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9$ ]+/g," ").replace(/\s+/g," ").trim()+" ";
+function match(question){const q=norm(question);let best=null;
+for(const e of TALK.concat(FAQ)){let s=0,hits=[];for(const k of e.kw){if(q.includes(norm(k))){s+=k.includes(" ")?3:1;hits.push(k)}}
+if(!s||!hits.some(h=>!WEAK.has(h)))continue;if(e.id==="price_list")s=0.1;if(TALK.includes(e))s-=0.6;if(!best||s>best.s)best={s,e}}
+return best?{a:best.e.a,lead:!!best.e.lead}:{a:FALLBACK,lead:true}}
+
+const $=i=>document.getElementById(i),log=$('log');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let msgs=[{t:"Hi! I'm the Fernhollow Dental assistant. Ask me about prices, hours, insurance or our services."}],open=false;
+const draw=()=>{log.innerHTML=msgs.map(m=>m.form?(m.done?'':'<form class="lead" id="lf"><input id="ln" placeholder="Your name" aria-label="Your name"><input id="lp" placeholder="Phone number" inputmode="tel" aria-label="Phone number"><button type="submit">Request a callback</button><small>Demo: nothing you type is sent anywhere.</small></form>'):`<div class="m ${m.me?'u':'b'}">${esc(m.t)}</div>`).join('');log.scrollTop=log.scrollHeight};
+const ask=q=>{q=String(q).trim();if(!q)return;msgs.push({t:q,me:1});const r=match(q);msgs.push({t:r.a});if(r.lead&&!open){open=true;msgs.push({form:1})}draw()};
+$('chips').innerHTML=["Prices","Opening hours","Do you take my insurance?","I have a toothache","Book a visit"].map(c=>`<button type="button">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+$('send').addEventListener('submit',e=>{e.preventDefault();ask($('q').value);$('q').value=''});
+log.addEventListener('submit',e=>{if(e.target.id!=='lf')return;e.preventDefault();const n=$('ln').value.trim(),ph=$('lp').value.trim();if(n.length<2){$('ln').focus();return}if(ph.replace(/\D/g,'').length<7){$('lp').focus();return}msgs.forEach(m=>{if(m.form)m.done=1});open=false;msgs.push({t:`Thanks, ${n}! The front desk will call you at ${ph}. (Demo: nothing was sent.)`});draw()});
+draw();
+const ic={
+bot:'<svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="14" rx="5" fill="#0b0b0c"/><circle cx="10.5" cy="13" r="2" fill="#b8f5d0"/><circle cx="17.5" cy="13" r="2" fill="#b8f5d0"/><path d="M9 20l-2 4 6-4" fill="#0b0b0c"/></svg>',
+star:'<svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 3l3.3 6.8 7.4 1-5.4 5.2 1.3 7.4L14 19.9l-6.6 3.5 1.3-7.4L3.3 10.8l7.4-1z" fill="#0b0b0c"/></svg>',
+sheet:'<svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="3" fill="#0b0b0c"/><path d="M4 11h20M4 17.5h20M11 4v20" stroke="#b8f5d0" stroke-width="1.8"/></svg>'};
+const svc=[
+{i:'bot',t:'AI FAQ chatbot for your website',d:'A chat button on your site that answers the questions customers ask you every day.',l:['Built from your own site info','Hours, prices, services, booking','Pasted in with one line of code']},
+{i:'star',t:'Automatic Google review requests',d:'After each visit or order, your customer gets a friendly message asking for a Google review.',l:['Runs from a Google Sheet','No new app to learn','You choose the wording']},
+{i:'sheet',t:'Google Sheets and app automation',d:'Stop copying data by hand between your forms, email, store and spreadsheets.',l:['Orders and leads land in one sheet','Reminders and summaries sent for you','Zapier, Make or Apps Script']}];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="svc"><div class="ico">${ic[s.i]}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const steps=[
+['1','Free demo','Send me your website. I build a working demo from your public info, at no cost.'],
+['2','You try it','You test it and tell me what to change. Nothing goes live until you say so.'],
+['3','You paste one line','I give you one line of code to add to your site. I never need your site login or passwords.']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="st"><span class="n">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
